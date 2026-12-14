@@ -18,8 +18,6 @@ in
 
       # General Apps
 
-      audacity
-      blender
       teamspeak6-client
       alsa-scarlett-gui
       qbittorrent
