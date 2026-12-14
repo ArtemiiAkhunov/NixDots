@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   environment.systemPackages = with pkgs; [
-    godot #obviously
+    godot # obviously
     aseprite # PixelArt Maybe LibreSprite if no money
     sfxr # Audio effects
     LMMS # Music
