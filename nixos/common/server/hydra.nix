@@ -72,9 +72,5 @@ in
     "git+ssh://github.com/"
   ];
 
-  # Lets localhost execute aarch64 binaries (for eldraine), and registers
-  # aarch64-linux in nix.settings.extra-platforms.
-  boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-
   nix.settings.max-jobs = 2;
 }
