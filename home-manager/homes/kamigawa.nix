@@ -25,6 +25,15 @@
 
   ui.browserScale = null;
 
+  programs.waybar.settings.mainBar.modules-right = lib.mkForce [
+    "custom/microphone"
+    "wireplumber"
+    "network"
+    "hyprland/language"
+    "battery"
+    "custom/nc"
+  ];
+
   programs.zsh.shellAliases = {
     "rebuild" = "nh os switch ~/Dotfiles --hostname kamigawa";
     "home-update" = "nh home switch ~/Dotfiles --configuration voidwalker@kamigawa";
