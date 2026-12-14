@@ -8,6 +8,7 @@
     ./displaymanager.nix
     ./firewall.nix
     ./flatpak.nix
+    ./gamedev.nix
     ./gaming.nix
     ./hyprland.nix
     ./kanata.nix
