@@ -1,22 +1,7 @@
-{ lib, ... }:
 {
   programs.ssh =
     let
       rsa_key_path = "/home/voidwalker/.ssh/id_ed25519";
-
-      uiuc_hosts = lib.listToAttrs (
-        map (
-          n:
-          let
-            nn = lib.fixedWidthNumber 2 n;
-          in
-          lib.nameValuePair "fa26-cs425-26${nn}.cs.illinois.edu uiuc${nn}" {
-            HostName = "fa26-cs425-26${nn}.cs.illinois.edu";
-            User = "root";
-            IdentityFile = "/home/voidwalker/.ssh/uiuc";
-          }
-        ) (lib.range 1 10)
-      );
     in
     {
       enable = true;
@@ -52,7 +37,6 @@
           User = "ubuntu";
           IdentityFile = "/home/voidwalker/.ssh/oracle";
         };
-      }
-      // uiuc_hosts;
+      };
     };
 }
