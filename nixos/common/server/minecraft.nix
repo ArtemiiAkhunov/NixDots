@@ -27,12 +27,25 @@ let
     url = "https://github.com/LordOfTheLags/modpack/archive/refs/tags/v1.1.tar.gz";
     sha256 = "0ffpzw9gyxvxp74p9l1g3ls0r2fzkhm6k1sjcg4p47ylxyrfrj8r";
   };
-  # Prominence II: Hasturian Era v4.1.8 server pack (CurseForge file 9563792)
-  pookieModpack = pkgs.fetchzip {
-    url = "https://mediafilez.forgecdn.net/files/9563/792/Prominence_II_Hasturian_Era_4.1.8_server_pack.zip";
-    hash = "sha256-e2v+79SylIPWAZjjhhc4rqmD7QskY5zf80mepW0ztyc=";
-    stripRoot = false;
-  };
+  # COBBLEVERSE 1.8.1 (Modrinth version 3H4vNHWe): MC 1.21.1, Fabric 0.19.5
+  pookieModpack =
+    (pkgs.fetchModrinthModpack {
+      url = "https://cdn.modrinth.com/data/Jkb29YJU/versions/3H4vNHWe/COBBLEVERSE%201.8.1.mrpack";
+      packHash = "sha256-aOwBLrpLGOFI6Cfb4jrW8bru+ZTo9Or36Q7RVFiHx8U=";
+      side = "server";
+    }).addFiles
+      {
+        # The pack mislabels these as server-unsupported, but CobbleFurnies and
+        # Rechiseled hard-depend on them, so the server refuses to start without them.
+        "mods/athena-fabric-1.21.1-4.0.6.jar" = pkgs.fetchurl {
+          url = "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/JfyYsWKP/athena-fabric-1.21.1-4.0.6.jar";
+          sha512 = "6fec9964e4ce654f3b0c7fd849e34ce28aaeed15557dc253bbef59c577add7b96fe2fb454ece6183aec8356bcfd8d9c7327f48ced154f48b75c78043dea7eb10";
+        };
+        "mods/fusion-1.3.16-fabric-mc1.21.jar" = pkgs.fetchurl {
+          url = "https://cdn.modrinth.com/data/p19vrgc2/versions/LQSMRNBf/fusion-1.3.16-fabric-mc1.21.jar";
+          sha512 = "0a4d2a195153cc41cd070908000283d1e6b3df2b5607605c965a7e80f3329270ad13593c2b1210fca0a6675ca9c0ef7adeb22535dfc2cfe16ffe48161b0358e9";
+        };
+      };
 in
 {
   networking.firewall.allowedUDPPorts = [ 24454 ]; # Simple Voice Chat
@@ -105,7 +118,12 @@ in
 
       pookieland = {
         enable = true;
-        package = pkgs.fabricServers.fabric-1_20_1.override { loaderVersion = "0.19.3"; };
+        package = pkgs.fabricServers.fabric-1_21_1.override {
+          loaderVersion = "0.19.5";
+          # Cobblemon pins Java 21 exactly. c2me's nested natives-math module wants 25
+          # and is just skipped by the loader on 21.
+          jre_headless = pkgs.jdk21_headless;
+        };
 
         operators = {
           MadamOfTheLags = {
@@ -123,18 +141,21 @@ in
           white-list = true;
           online-mode = true;
           spawn-protection = 0;
+          # Fresh world for COBBLEVERSE; the old Prominence world stays in ./world.
+          level-name = "cobbleverse";
         };
 
         whitelist = pookieList;
 
-        # Datapacks ship under config/paxi/datapacks and are loaded by Paxi.
-        files = {
-          # Copied, not symlinked: Simply Swords writes into the eldritch_end
-          # jar at startup, which fails on a read-only store path.
-          # ponytail: re-copies ~1.2G of mods each start; fine for a restart-rarely server.
+        symlinks = {
           "mods" = "${pookieModpack}/mods";
+        };
+
+        files = {
           "config" = "${pookieModpack}/config";
-          "defaultconfigs" = "${pookieModpack}/defaultconfigs";
+          # Global Packs (config/global_packs.toml) loads ./datapacks server-wide.
+          # Copied, not symlinked: MC 1.20+ rejects symlinked data packs.
+          "datapacks" = "${pookieModpack}/datapacks";
         };
 
         jvmOpts = "-Xms8G -Xmx8G -XX:+UseG1GC -XX:MaxGCPauseMillis=50 -XX:+ParallelRefProcEnabled -XX:G1HeapRegionSize=16M";
