@@ -18,8 +18,6 @@ in
 
       # General Apps
 
-      audacity
-      blender
       teamspeak6-client
       alsa-scarlett-gui
       qbittorrent
@@ -41,12 +39,6 @@ in
       x42-plugins
       zam-plugins
       dragonfly-reverb
-
-      # Gaming
-
-      heroic
-      pwsp
-      prismlauncher
 
       # CLI stuff
 

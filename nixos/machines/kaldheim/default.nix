@@ -5,21 +5,7 @@
     ../../common
     ../../common/amd-gpu.nix
     ../../common/geoclue.nix
-    ../../common/workstation/automount.nix
+    ../../common/workstation
     ../../common/workstation/battmon.nix
-    ../../common/workstation/bluetooth.nix
-    ../../common/workstation/communication.nix
-    ../../common/workstation/cups.nix
-    ../../common/workstation/displaymanager.nix
-    ../../common/workstation/firewall.nix
-    ../../common/workstation/hyprland.nix
-    ../../common/workstation/kanata.nix
-    ../../common/workstation/nautilus.nix
-    ../../common/workstation/school.nix
-    ../../common/workstation/steam.nix
-    ../../common/workstation/networkmanager.nix
-    ../../common/workstation/sound.nix
-    ../../common/workstation/virtualization.nix
-    ../../common/workstation/xdg.nix
   ];
 }
