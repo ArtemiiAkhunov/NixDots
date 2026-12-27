@@ -18,7 +18,6 @@ in
 
       # General Apps
 
-      teamspeak6-client
       alsa-scarlett-gui
       qbittorrent
       glaxnimate
