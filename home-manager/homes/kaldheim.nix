@@ -46,5 +46,13 @@
       position = "auto",
       scale = 2.0,
     })
+
+    -- Anything else is the HDMI expansion card: force 1080p.
+    hl.monitor({
+      output = "",
+      mode = "1920x1080@60.00",
+      position = "auto",
+      scale = 1.0,
+    })
   '';
 }
